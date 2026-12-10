@@ -289,10 +289,15 @@ export default function App() {
                 <video
                   ref={videoRef}
                   src="/ruby-yapping.mp4"
+                  autoPlay
                   controls
                   playsInline
                   preload="metadata"
                   muted={false}
+                  onLoadedMetadata={(event) => {
+                    event.currentTarget.muted = false;
+                    event.currentTarget.volume = 1;
+                  }}
                   className="aspect-video w-full rounded-2xl bg-black"
                 >
                   Browser kamu tidak mendukung pemutaran video.
